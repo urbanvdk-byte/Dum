@@ -1,8 +1,8 @@
-const CACHE = 'dumas-garage-0.5.0';
+const CACHE = 'dumas-garage-0.5.1';
 const ROOT = new URL('./', self.location);
 const FILES = [
   'index.html','manifest.webmanifest','assets/manrope-cyrillic.woff2','assets/manrope-latin.woff2','assets/icon.svg','assets/icon-192.png','assets/icon-512.png',
-  'app/style.css','app/main.js','app/model.js','app/storage.js','app/workflows.js','app/ui.js','app/views.js',
+  'app/style.css','app/workshop.css','assets/workshop-plates.webp','assets/oswald-cyrillic.woff2','assets/oswald-latin.woff2','app/main.js','app/model.js','app/storage.js','app/workflows.js','app/ui.js','app/views.js',
   'app/forms.js','app/files.js','app/book.js','app/mutations.js','vendor/xlsx.full.min.js'
 ];
 const urls = FILES.map(name => new URL(name,ROOT).href);

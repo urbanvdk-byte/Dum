@@ -29,6 +29,22 @@ function appointmentsTable(s, list, options = {}) {
     ...(options.amount ? [esc(cash(s, a.price))] : [])]);
   return table(['Время', 'Клиент', ...(!options.condensed ? ['Услуга'] : []), 'Статус', ...(options.amount ? ['Стоимость'] : [])], view, 'Записей пока нет.');
 }
+function garageHeading(date, total) {
+  const count = String(total).padStart(2, '0');
+  return `<header class="garage-hero" aria-label="Главная">
+    <div class="garage-hero-copy">
+      <h1>Главная</h1>
+      <p>${esc(dateText(date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
+      <div class="actions">
+        ${btn('Новая запись', 'appointment', { icon: 'plus', kind: 'primary' })}
+        ${btn('Новый клиент', 'client', { icon: 'users' })}
+      </div>
+    </div>
+    <div class="workshop-ticket" aria-hidden="true">
+      <span class="sheet-clip"></span><div class="service-ticket"><b>НАРЯД</b><span>${date.slice(8)} / ${date.slice(5, 7)}</span><strong>${count}</strong><small>ЗАПИСЕЙ НА СЕГОДНЯ</small><span class="ticket-stamp">DG</span></div>
+    </div>
+  </header>`;
+}
 export function home(s) {
   const date = today(s.settings.zone);
   const a = analytics(s, date, date);
@@ -37,8 +53,7 @@ export function home(s) {
   const available = slots(s, date, 30, 0, { public: true });
   const returns = s.clients.filter(c => needsReturn(s, c)).slice(0, 4);
   const errors = s.jobs.filter(j => j.status === 'error').length;
-  return `${heading('Главная', dateText(date, { weekday: 'long', day: 'numeric', month: 'long' }),
-    btn('Новый клиент', 'client', { icon: 'users' }) + btn('Новая запись', 'appointment', { icon: 'plus', kind: 'primary' }))}
+  return `${garageHeading(date, list.length)}
     <div class="stats">
       ${stat('Записи сегодня', list.length, `Выполнено: ${a.done.length}`, 'calendar', 'peach')}
       ${stat('Выручка за день', cash(s, a.revenue), 'Фактически получено', 'wallet', 'sage')}

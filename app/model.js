@@ -1,4 +1,4 @@
-export const version = '0.5.0';
+export const version = '0.5.1';
 export const statuses = { new: 'Новая', pending: 'Ждёт подтверждения', confirmed: 'Подтверждена', done: 'Выполнена', cancelled: 'Отменена', missed: 'Неявка' };
 export const channels = ['Telegram', 'WhatsApp', 'MAX', 'Push'];
 export const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
